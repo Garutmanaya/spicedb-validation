@@ -1,11 +1,11 @@
 # Project: spicedb-validation
 # Purpose: Global engineering constraints and OpenSpec artifact rules.
-# Status: Iteration 1 draft; implementation requires final baseline approval.
+# Status: Working baseline; reconcile specifications after validation.
 schema: spec-driven
 
 context: |
   PROJECT AND SCOPE
-  - Repository: spicedb-validation. Phase 1 validates standalone SpiceDB with PostgreSQL using Docker Compose on a local Linux host.
+  - Repository: spicedb-validation. The project validates standalone SpiceDB with PostgreSQL using Docker Compose on a local Linux host.
   - Explain architecture, internal working details, component interactions, datastore behavior and security boundaries before implementation.
   - Validate organization membership, agent-to-agent access, explicit cross-organization access, individual user permissions, transaction caveats, combined user/agent decisions, dynamic updates, revocation, persistence, tenant isolation and performance.
   - Use representative Travel Mobility and Inventory Replenishment identities; no real user data or transactions.
@@ -13,7 +13,7 @@ context: |
   SPECIFICATION GOVERNANCE
   - Use OpenSpec spec-driven artifacts maintained manually with ChatGPT. No external coding agent is required.
   - Use seven review iterations: global standards; proposal/design; deployment/configuration/scripting; security/datastore; authorization; validation/lifecycle/tasks; final audit.
-  - Each iteration requires explicit user approval before the next begins. No implementation before final specification approval.
+  - Implement against the working baseline; revise affected specifications with explicit approval when validation identifies necessary changes.
   - Use SHALL/MUST for mandatory requirements, SHOULD for recommendations and MAY for options; use stable requirement IDs and measurable acceptance scenarios.
   - Assign each detailed requirement one owning capability specification; reference rather than duplicate requirements across artifacts.
   - Verify technical claims against official documentation for selected versions. Record unresolved capabilities and decisions explicitly; do not invent support or silently weaken requirements.
@@ -129,7 +129,7 @@ context: |
   - Record reproducible test results, requirement IDs, versions, and latency/throughput measurements without secrets. Record configured workload and measurements; no numerical threshold is imposed.
   - Destroy must remove project-owned containers, networks, storage, generated files and project-exclusive installed dependencies safely. Preserve pre-existing packages, shared images/resources, source files and unrelated data. Track ownership before installation; do not use indiscriminate pruning or recursive deletion of unchecked paths.
   - Require explicit confirmation for destructive cleanup; support repeated deployment/destruction and verify clean redeployment. Report failures and retained resources. Remove lifecycle inventory only after cleanup succeeds.
-  - Phase 1 completes only after mandatory tests pass, evidence is recorded and no unapproved deviations remain.
+  - Final acceptance occurs only after mandatory tests pass, evidence is recorded and no unapproved deviations remain.
 
 rules:
   proposal:

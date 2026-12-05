@@ -29,6 +29,7 @@ Single-instance SpiceDB lab on Linux. Engineering constraints and paths are defi
 
 ## Open Questions
 
-- Select pinned versions and verify credential delivery, database authentication, API privileges, mTLS, rotation and auxiliary listeners.
-- Confirm OVR-001 and exact snapshot behavior before implementation.
+- Candidate versions: SpiceDB 1.57.0, PostgreSQL 17.12, Zed 1.2.1, OpenSpec 2.3.0. Verify image availability and compatibility before confirming pins.
+- Verify credential delivery, database authentication, API privileges, mTLS, rotation and auxiliary listeners.
+- Verify and approve OVR-001 before use; validate exact snapshot behavior during implementation.
 - Select benchmark workload and safe dependency ownership mechanism.

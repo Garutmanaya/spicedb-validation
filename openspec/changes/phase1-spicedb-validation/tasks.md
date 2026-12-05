@@ -1,10 +1,10 @@
 # Implementation Tasks
 
-Implementation requires final specification approval.
+Implement against the working baseline; reconcile specifications after validation.
 
 ## 1. Baseline and configuration
 
-- [ ] 1.1 Approve baseline, versions, technical decisions and overrides before implementation. (SEC-007, DEP-002)
+- [ ] 1.1 Validate the working baseline and select versions; verify and approve overrides before their use. (SEC-007, DEP-002)
 - [ ] 1.2 Implement environment contract, safe parsing and runtime path checks. (CFG-001, CFG-002, CFG-003, CFG-004, CFG-005, CFG-006, CFG-007, CFG-008, CFG-009)
 
 ## 2. Shell and prerequisites
