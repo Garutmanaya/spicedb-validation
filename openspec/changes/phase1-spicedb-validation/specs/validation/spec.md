@@ -12,13 +12,13 @@ verify.sh SHALL execute the applicable acceptance scenarios through the approved
 
 #### Scenario: Complete run
 
-- **WHEN** verification completes
-- **THEN** each applicable scenario has a recorded result
+- WHEN verification completes
+- THEN each applicable scenario has a recorded result
 
 #### Scenario: Failed check
 
-- **WHEN** a mandatory scenario fails
-- **THEN** verification returns nonzero
+- WHEN a mandatory scenario fails
+- THEN verification returns nonzero
 
 ### Requirement: VAL-002 Requirement coverage
 
@@ -26,8 +26,8 @@ Every mandatory requirement SHALL map to an automated test or documented inspect
 
 #### Scenario: Coverage audit
 
-- **WHEN** the acceptance report is reviewed
-- **THEN** every mandatory requirement has evidence or an explicit unresolved status
+- WHEN the acceptance report is reviewed
+- THEN every mandatory requirement has evidence or an explicit unresolved status
 
 ### Requirement: VAL-003 Security verification
 
@@ -35,8 +35,8 @@ Verification SHALL cover TLS and SEC requirements, including negative certificat
 
 #### Scenario: Negative checks
 
-- **WHEN** invalid connections and credentials are tested
-- **THEN** the expected rejection is recorded and normal security settings remain unchanged
+- WHEN invalid connections and credentials are tested
+- THEN the expected rejection is recorded and normal security settings remain unchanged
 
 ### Requirement: VAL-004 Authorization fixtures
 
@@ -44,13 +44,13 @@ Verification SHALL use synthetic fixtures and cover AG, UA, CT and DS authorizat
 
 #### Scenario: Authorization matrix
 
-- **WHEN** the fixture suite runs
-- **THEN** allow, deny, boundary, missing-context and revocation outcomes match their specifications
+- WHEN the fixture suite runs
+- THEN allow, deny, boundary, missing-context and revocation outcomes match their specifications
 
 #### Scenario: Tenant isolation
 
-- **WHEN** unrelated organization identities are evaluated
-- **THEN** unauthorized cross-organization access is denied
+- WHEN unrelated organization identities are evaluated
+- THEN unauthorized cross-organization access is denied
 
 ### Requirement: VAL-005 Evidence
 
@@ -58,8 +58,8 @@ Reports SHALL reside under SPICEDB_REPORTS and record requirement IDs, scenario 
 
 #### Scenario: Report inspection
 
-- **WHEN** verification finishes
-- **THEN** the report contains reproducible evidence and no credential values
+- WHEN verification finishes
+- THEN the report contains reproducible evidence and no credential values
 
 ### Requirement: VAL-006 Performance baseline
 
@@ -67,13 +67,13 @@ Verification SHALL measure permission-check latency and throughput using an envi
 
 #### Scenario: Benchmark
 
-- **WHEN** the configured workload completes
-- **THEN** throughput, p50, p95, p99 latency and errors are recorded with workload conditions
+- WHEN the configured workload completes
+- THEN throughput, p50, p95, p99 latency and errors are recorded with workload conditions
 
 #### Scenario: Invalid workload
 
-- **WHEN** benchmark configuration is missing or invalid
-- **THEN** the benchmark fails explicitly rather than using silent defaults
+- WHEN benchmark configuration is missing or invalid
+- THEN the benchmark fails explicitly rather than using silent defaults
 
 ### Requirement: VAL-007 Test isolation
 
@@ -81,13 +81,13 @@ Destructive lifecycle and disruptive security tests SHALL use an explicitly isol
 
 #### Scenario: Isolation failure
 
-- **WHEN** a test instance overlaps active resources
-- **THEN** the destructive test is rejected before mutation
+- WHEN a test instance overlaps active resources
+- THEN the destructive test is rejected before mutation
 
 #### Scenario: Isolated run
 
-- **WHEN** lifecycle verification completes
-- **THEN** the active deployment remains intact and test-owned resources are removed
+- WHEN lifecycle verification completes
+- THEN the active deployment remains intact and test-owned resources are removed
 
 ### Requirement: VAL-008 Final acceptance
 
@@ -95,5 +95,5 @@ Acceptance SHALL require successful mandatory scenarios, SH-009 quality gates, c
 
 #### Scenario: Blocked acceptance
 
-- **WHEN** a mandatory check is unresolved or a deviation lacks approval
-- **THEN** final acceptance is withheld
+- WHEN a mandatory check is unresolved or a deviation lacks approval
+- THEN final acceptance is withheld

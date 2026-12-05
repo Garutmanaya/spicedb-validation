@@ -12,13 +12,13 @@ SpiceDB SHALL expose HTTPS and gRPC over native TLS; clients SHALL verify the CA
 
 #### Scenario: Trusted endpoints
 
-- **WHEN** a client uses the trusted CA and matching hostname on either API
-- **THEN** the authenticated request succeeds
+- WHEN a client uses the trusted CA and matching hostname on either API
+- THEN the authenticated request succeeds
 
 #### Scenario: Plaintext
 
-- **WHEN** a client attempts plaintext HTTP or gRPC
-- **THEN** the connection fails
+- WHEN a client attempts plaintext HTTP or gRPC
+- THEN the connection fails
 
 ### Requirement: TLS-002 Local PKI
 
@@ -26,8 +26,8 @@ Deployment SHALL generate a local CA and separate service certificates with SANs
 
 #### Scenario: Certificate inspection
 
-- **WHEN** certificates are generated
-- **THEN** their chains, SANs and validity match the configuration
+- WHEN certificates are generated
+- THEN their chains, SANs and validity match the configuration
 
 ### Requirement: TLS-003 Database transport
 
@@ -35,13 +35,13 @@ All network database clients, including migration and readiness clients, SHALL u
 
 #### Scenario: Verified connection
 
-- **WHEN** each database client connects
-- **THEN** TLS is active and chain and hostname verification are configured
+- WHEN each database client connects
+- THEN TLS is active and chain and hostname verification are configured
 
 #### Scenario: Plaintext database
 
-- **WHEN** a client attempts a non-TLS network connection
-- **THEN** PostgreSQL rejects it
+- WHEN a client attempts a non-TLS network connection
+- THEN PostgreSQL rejects it
 
 ### Requirement: TLS-004 Certificate rejection
 
@@ -49,8 +49,8 @@ Clients SHALL reject untrusted, expired or hostname-mismatched server certificat
 
 #### Scenario: Invalid peer
 
-- **WHEN** each invalid certificate case is tested against each applicable API and database client
-- **THEN** the connection fails before application authentication
+- WHEN each invalid certificate case is tested against each applicable API and database client
+- THEN the connection fails before application authentication
 
 ### Requirement: TLS-005 Auxiliary communications
 
@@ -58,8 +58,8 @@ All auxiliary network listeners and internal service connections SHALL use verif
 
 #### Scenario: Listener inventory
 
-- **WHEN** the deployment is inspected and probed
-- **THEN** no plaintext service listener or internal network connection remains
+- WHEN the deployment is inspected and probed
+- THEN no plaintext service listener or internal network connection remains
 
 ### Requirement: TLS-006 Key isolation
 
@@ -67,8 +67,8 @@ Private keys SHALL have restrictive ownership and permissions; service container
 
 #### Scenario: Mount inspection
 
-- **WHEN** service mounts and permissions are inspected
-- **THEN** only required files are accessible and the CA key is absent
+- WHEN service mounts and permissions are inspected
+- THEN only required files are accessible and the CA key is absent
 
 ### Requirement: TLS-007 Certificate lifecycle
 
@@ -76,10 +76,10 @@ Redeployment SHALL preserve valid certificates; expired or invalid certificates 
 
 #### Scenario: Repeated deployment
 
-- **WHEN** valid certificates already exist
-- **THEN** their fingerprints remain unchanged
+- WHEN valid certificates already exist
+- THEN their fingerprints remain unchanged
 
 #### Scenario: Invalid certificate
 
-- **WHEN** a required certificate is expired
-- **THEN** deployment fails or requires an explicitly approved renewal operation
+- WHEN a required certificate is expired
+- THEN deployment fails or requires an explicitly approved renewal operation

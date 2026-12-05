@@ -12,8 +12,8 @@ Deployment SHALL record pre-existing resources and project-created resources und
 
 #### Scenario: Partial deployment
 
-- **WHEN** deployment fails after creating resources
-- **THEN** the inventory identifies resources created before failure
+- WHEN deployment fails after creating resources
+- THEN the inventory identifies resources created before failure
 
 ### Requirement: LIFE-002 Destruction confirmation
 
@@ -21,8 +21,8 @@ destroy.sh SHALL validate paths and ownership and present the cleanup scope befo
 
 #### Scenario: Declined cleanup
 
-- **WHEN** confirmation is declined or unavailable
-- **THEN** no destructive action occurs
+- WHEN confirmation is declined or unavailable
+- THEN no destructive action occurs
 
 ### Requirement: LIFE-003 Docker cleanup
 
@@ -30,8 +30,8 @@ Destruction SHALL remove project-owned containers, networks, volumes and exclusi
 
 #### Scenario: Shared image
 
-- **WHEN** an image is used by another project
-- **THEN** cleanup retains the image and reports the reason
+- WHEN an image is used by another project
+- THEN cleanup retains the image and reports the reason
 
 ### Requirement: LIFE-004 Runtime cleanup
 
@@ -39,13 +39,13 @@ Destruction SHALL remove owned generated files and persistent data under validat
 
 #### Scenario: Unsafe path
 
-- **WHEN** a target escapes the approved runtime root
-- **THEN** cleanup rejects the target
+- WHEN a target escapes the approved runtime root
+- THEN cleanup rejects the target
 
 #### Scenario: Owned runtime
 
-- **WHEN** confirmed cleanup succeeds
-- **THEN** owned runtime artifacts are absent and unrelated files remain
+- WHEN confirmed cleanup succeeds
+- THEN owned runtime artifacts are absent and unrelated files remain
 
 ### Requirement: LIFE-005 Dependency cleanup
 
@@ -53,13 +53,13 @@ Destruction SHALL remove packages installed exclusively by the project only when
 
 #### Scenario: Package ownership
 
-- **WHEN** cleanup encounters a pre-existing or shared package
-- **THEN** the package remains installed
+- WHEN cleanup encounters a pre-existing or shared package
+- THEN the package remains installed
 
 #### Scenario: Exclusive package
 
-- **WHEN** a project-installed package is proven safe to remove
-- **THEN** the package is removed
+- WHEN a project-installed package is proven safe to remove
+- THEN the package is removed
 
 ### Requirement: LIFE-006 Failure recovery
 
@@ -67,8 +67,8 @@ Cleanup SHALL report failures and retained resources, return nonzero for incompl
 
 #### Scenario: Removal failure
 
-- **WHEN** a resource cannot be removed
-- **THEN** cleanup reports the failure and preserves retry information
+- WHEN a resource cannot be removed
+- THEN cleanup reports the failure and preserves retry information
 
 ### Requirement: LIFE-007 Repeatable lifecycle
 
@@ -76,10 +76,10 @@ Deployment and destruction SHALL support repeated execution; restart SHALL prese
 
 #### Scenario: Repeat destruction
 
-- **WHEN** cleanup is repeated after successful destruction
-- **THEN** no unrelated resource is modified
+- WHEN cleanup is repeated after successful destruction
+- THEN no unrelated resource is modified
 
 #### Scenario: Redeployment
 
-- **WHEN** a clean deployment follows successful destruction
-- **THEN** readiness and acceptance checks succeed
+- WHEN a clean deployment follows successful destruction
+- THEN readiness and acceptance checks succeed

@@ -12,8 +12,8 @@ All entry points SHALL use the same explicitly supplied external .env file throu
 
 #### Scenario: Missing environment file
 
-- **WHEN** an entry point is invoked without a readable environment file
-- **THEN** it exits nonzero before mutating resources
+- WHEN an entry point is invoked without a readable environment file
+- THEN it exits nonzero before mutating resources
 
 ### Requirement: CFG-002 Configuration contract
 
@@ -21,8 +21,8 @@ The tracked .env.example SHALL document every required deployment variable, incl
 
 #### Scenario: Contract review
 
-- **WHEN** Compose and scripts are inspected
-- **THEN** every configurable deployment parameter is declared in .env.example
+- WHEN Compose and scripts are inspected
+- THEN every configurable deployment parameter is declared in .env.example
 
 ### Requirement: CFG-003 Safe configuration parsing
 
@@ -30,18 +30,18 @@ Environment loading SHALL accept only the documented assignment and variable-ref
 
 #### Scenario: Executable input
 
-- **WHEN** the environment file contains command substitution or shell commands
-- **THEN** loading fails without executing the input
+- WHEN the environment file contains command substitution or shell commands
+- THEN loading fails without executing the input
 
 #### Scenario: Duplicate key
 
-- **WHEN** the environment file repeats a project key
-- **THEN** loading rejects the file
+- WHEN the environment file repeats a project key
+- THEN loading rejects the file
 
 #### Scenario: Variable references
 
-- **WHEN** a quoted runtime path references HOME or an earlier declared variable
-- **THEN** the reference resolves without shell execution
+- WHEN a quoted runtime path references HOME or an earlier declared variable
+- THEN the reference resolves without shell execution
 
 ### Requirement: CFG-004 Required values
 
@@ -49,8 +49,8 @@ Required deployment values SHALL be validated before mutation, without hardcoded
 
 #### Scenario: Invalid configuration
 
-- **WHEN** a required value is absent or a port is invalid
-- **THEN** execution fails before creating or changing resources
+- WHEN a required value is absent or a port is invalid
+- THEN execution fails before creating or changing resources
 
 ### Requirement: CFG-005 Runtime directory contract
 
@@ -58,8 +58,8 @@ All generated project filesystem artifacts SHALL reside outside Git under SPICED
 
 #### Scenario: Runtime initialization
 
-- **WHEN** deployment initializes a fresh runtime home
-- **THEN** all configured directories are created outside the repository
+- WHEN deployment initializes a fresh runtime home
+- THEN all configured directories are created outside the repository
 
 ### Requirement: CFG-006 Path containment
 
@@ -67,18 +67,18 @@ Runtime paths SHALL be validated canonically before creation or deletion; unsafe
 
 #### Scenario: Escaping path
 
-- **WHEN** a configured runtime subdirectory resolves outside SPICEDB_HOME
-- **THEN** execution fails without modifying the target
+- WHEN a configured runtime subdirectory resolves outside SPICEDB_HOME
+- THEN execution fails without modifying the target
 
 #### Scenario: Repository path
 
-- **WHEN** SPICEDB_HOME resolves inside the repository
-- **THEN** execution fails before mutation
+- WHEN SPICEDB_HOME resolves inside the repository
+- THEN execution fails before mutation
 
 #### Scenario: Unsafe root
 
-- **WHEN** SPICEDB_HOME resolves to the filesystem root or the user home itself
-- **THEN** execution fails before mutation
+- WHEN SPICEDB_HOME resolves to the filesystem root or the user home itself
+- THEN execution fails before mutation
 
 ### Requirement: CFG-007 Repository integrity
 
@@ -86,22 +86,22 @@ The approved repository layout SHALL remain unchanged without approval; generate
 
 #### Scenario: Repository comparison
 
-- **WHEN** deployment and verification complete
-- **THEN** no generated files or unauthorized paths appear in the repository
+- WHEN deployment and verification complete
+- THEN no generated files or unauthorized paths appear in the repository
 
 ### Requirement: CFG-008 File references
 
-Environment files and generated configuration SHALL reference credential and certificate filenames rather than embed secret contents.
+Environment files and persisted generated configuration SHALL reference credential and certificate filenames rather than embed secret contents. Only the explicitly approved runtime exception in SEC-002 may apply.
 
 #### Scenario: Configuration inspection
 
-- **WHEN** runtime configuration is generated
-- **THEN** no secret values occur in configuration, environment files or generated DSNs
+- WHEN runtime configuration is generated
+- THEN no secret values occur in configuration, environment files or generated DSNs
 
 #### Scenario: Tracked template
 
-- **WHEN** the tracked environment example is inspected
-- **THEN** it contains only nonsecret values and file references
+- WHEN the tracked environment example is inspected
+- THEN it contains only nonsecret values and file references
 
 ### Requirement: CFG-009 Consistent variable resolution
 
@@ -109,5 +109,5 @@ Scripts and Compose SHALL use identical resolved deployment values from the sele
 
 #### Scenario: Conflicting environment
 
-- **WHEN** a shell variable conflicts with the selected file
-- **THEN** the file value is used consistently or execution rejects the conflict
+- WHEN a shell variable conflicts with the selected file
+- THEN the file value is used consistently or execution rejects the conflict

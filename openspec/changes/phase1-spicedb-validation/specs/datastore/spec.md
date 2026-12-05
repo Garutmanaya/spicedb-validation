@@ -12,8 +12,8 @@ SpiceDB SHALL use PostgreSQL with project-owned bind-mounted storage under SPICE
 
 #### Scenario: Storage inspection
 
-- **WHEN** the deployment is running
-- **THEN** the configured datastore is PostgreSQL and its data mount matches the runtime contract
+- WHEN the deployment is running
+- THEN the configured datastore is PostgreSQL and its data mount matches the runtime contract
 
 ### Requirement: DS-002 Migration compatibility
 
@@ -21,8 +21,8 @@ Datastore migrations SHALL match the pinned SpiceDB server version and complete 
 
 #### Scenario: Migration failure
 
-- **WHEN** initialization fails
-- **THEN** SpiceDB does not become ready
+- WHEN initialization fails
+- THEN SpiceDB does not become ready
 
 ### Requirement: DS-003 Database access
 
@@ -30,8 +30,8 @@ PostgreSQL SHALL use dedicated authenticated database access with privileges lim
 
 #### Scenario: Access review
 
-- **WHEN** database roles and authentication rules are inspected
-- **THEN** required privileges are documented and unrelated access is denied
+- WHEN database roles and authentication rules are inspected
+- THEN required privileges are documented and unrelated access is denied
 
 ### Requirement: DS-004 Persistence
 
@@ -39,8 +39,8 @@ Schema and relationship data SHALL survive service and database restarts without
 
 #### Scenario: Restart
 
-- **WHEN** known authorization data is written and services restart
-- **THEN** the same schema, relationships and expected decisions remain available
+- WHEN known authorization data is written and services restart
+- THEN the same schema, relationships and expected decisions remain available
 
 ### Requirement: DS-005 Explicit consistency
 
@@ -48,8 +48,8 @@ Authorization validation SHALL select consistency explicitly. Freshness-sensitiv
 
 #### Scenario: Read after write
 
-- **WHEN** a relationship is written and a check requests at least its returned revision
-- **THEN** the check reflects that write or a newer revision
+- WHEN a relationship is written and a check requests at least its returned revision
+- THEN the check reflects that write or a newer revision
 
 ### Requirement: DS-006 Revocation consistency
 
@@ -57,8 +57,8 @@ Revocation tests SHALL use a check started after successful deletion with fully_
 
 #### Scenario: Revoked relationship
 
-- **WHEN** the sole granting relationship is deleted and a freshness-sensitive check is issued
-- **THEN** the permission is denied
+- WHEN the sole granting relationship is deleted and a freshness-sensitive check is issued
+- THEN the permission is denied
 
 ### Requirement: DS-007 Datastore failure
 
@@ -66,8 +66,8 @@ Datastore errors and unavailable freshness guarantees SHALL NOT be interpreted a
 
 #### Scenario: Database unavailable
 
-- **WHEN** a freshness-sensitive check cannot obtain required datastore state
-- **THEN** the validation client records failure and denies execution
+- WHEN a freshness-sensitive check cannot obtain required datastore state
+- THEN the validation client records failure and denies execution
 
 ### Requirement: DS-008 Revision handling
 
@@ -75,5 +75,5 @@ Revision retention and supported consistency modes SHALL be documented for pinne
 
 #### Scenario: Expired snapshot
 
-- **WHEN** a check requests a revision outside retention
-- **THEN** the error is recorded and no authorization grant is produced
+- WHEN a check requests a revision outside retention
+- THEN the error is recorded and no authorization grant is produced
