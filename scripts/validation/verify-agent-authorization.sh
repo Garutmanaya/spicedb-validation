@@ -39,13 +39,37 @@ agent_cleanup() {
   exit "$rc"
 }
 
+# Canonicalize the restricted lab schema syntax, preserving token boundaries.
+# Sort complete top-level blocks only; reject unsupported syntax or malformed blocks.
+canonical_schema() (
+  set -o pipefail
+  LC_ALL=C awk '
+    { line = $0
+      while (length(line)) {
+        if (match(line, /^[[:space:]]+/)) { line = substr(line, RLENGTH+1); continue }
+        if (!match(line, /^([a-zA-Z_][a-zA-Z_0-9]*|[0-9]+|->|<=|>=|==|!=|&&|[|][|]|[{}(),:=+*|&<>!-])/)) { bad=1; exit 1 }
+        t=substr(line,1,RLENGTH); line=substr(line,RLENGTH+1)
+        if (block=="" && t!="definition" && t!="caveat") { bad=1; exit 1 }
+        block=block (block=="" ? "" : " ") t
+        if (t=="{") depth++
+        if (t=="}") {
+          if (depth<=0) { bad=1; exit 1 }
+          if (--depth==0) { print block; block=""; count++ }
+        }
+      }
+    }
+    END { if (bad || depth || block!="" || !count) exit 1 }
+  ' | LC_ALL=C sort
+)
+
 # Install the lab schema if absent; refuse to overwrite any different schema.
 agent_schema() {
-  local schema=$1 existing payload normalized expected
+  local schema=$1 existing payload normalized expected previous
   if existing=$(agent_api schema/read '{}'); then
-    normalized=$(jq -er '.schemaText' <<< "$existing" | tr -d '[:space:]') || return 1
-    expected=$(tr -d '[:space:]' <<< "$schema")
-    [[ $normalized == "$expected" || $normalized == "$(tr -d '[:space:]' < "$repo/schemas/agent-authorization-step6.zed")" ]] || { fail 'Existing schema differs; refusing overwrite'; return 1; }
+    normalized=$(jq -er '.schemaText' <<< "$existing" | canonical_schema) || return 1
+    expected=$(canonical_schema <<< "$schema") || return 1
+    previous=$(canonical_schema < "$repo/schemas/agent-authorization-step6.zed") || return 1
+    [[ $normalized == "$expected" || $normalized == "$previous" ]] || { fail 'Existing schema differs; refusing overwrite'; return 1; }
   else
     # Only a specific missing-schema response permits initial installation.
     jq -e '.code == 5 and (.message | ascii_downcase | contains("schema"))' <<< "$existing" >/dev/null || { fail 'Cannot establish schema absence'; return 1; }

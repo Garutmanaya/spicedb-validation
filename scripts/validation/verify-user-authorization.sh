@@ -5,9 +5,9 @@
 user_schema() {
   local current normalized previous desired payload
   current=$(agent_api schema/read '{}') || return 1
-  normalized=$(jq -er '.schemaText' <<< "$current" | tr -d '[:space:]') || return 1
-  previous=$(tr -d '[:space:]' < "$repo/schemas/agent-authorization-step6.zed")
-  desired=$(tr -d '[:space:]' < "$repo/schemas/agent-authorization.zed")
+  normalized=$(jq -er '.schemaText' <<< "$current" | canonical_schema) || return 1
+  previous=$(canonical_schema < "$repo/schemas/agent-authorization-step6.zed") || return 1
+  desired=$(canonical_schema < "$repo/schemas/agent-authorization.zed") || return 1
   if [[ $normalized == "$desired" ]]; then return 0; fi
   [[ $normalized == "$previous" ]] || { fail 'Unexpected schema; refusing upgrade'; return 1; }
   payload=$(jq -cn --rawfile schema "$repo/schemas/agent-authorization.zed" '{schema:$schema}')
