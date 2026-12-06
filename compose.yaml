@@ -24,3 +24,44 @@ services:
       default:
         aliases:
           - ${POSTGRES_HOST:?}
+
+  spicedb-migrate:
+    image: authzed/spicedb:v${SPICEDB_VERSION:?}
+    user: "${SPICEDB_RUN_UID:?}:${SPICEDB_RUN_GID:?}"
+    command: ["datastore", "migrate", "head", "--skip-release-check"]
+    environment:
+      SPICEDB_DATASTORE_ENGINE: postgres
+      SPICEDB_DATASTORE_CONN_URI: postgres://${POSTGRES_USER:?}@${POSTGRES_HOST:?}:${POSTGRES_PORT:?}/${POSTGRES_DB:?}?sslmode=verify-full&sslrootcert=/run/input/ca.pem
+      PGPASSFILE: /run/secrets/pgpass
+    volumes:
+      - ${CA_CERT_FILE:?}:/run/input/ca.pem:ro
+      - ${SPICEDB_SECRETS:?}/postgres.pgpass:/run/secrets/pgpass:ro
+    restart: "no"
+
+  spicedb:
+    image: authzed/spicedb:v${SPICEDB_VERSION:?}-debug
+    user: "${SPICEDB_RUN_UID:?}:${SPICEDB_RUN_GID:?}"
+    entrypoint: ["/bin/sh", "/run/input/entrypoint.sh"]
+    command: ["serve", "--skip-release-check", "--metrics-enabled=false", "--dispatch-cluster-enabled=false", "--telemetry-endpoint=", "--otel-provider=none"]
+    environment:
+      SPICEDB_DATASTORE_ENGINE: postgres
+      SPICEDB_DATASTORE_CONN_URI: postgres://${POSTGRES_USER:?}@${POSTGRES_HOST:?}:${POSTGRES_PORT:?}/${POSTGRES_DB:?}?sslmode=verify-full&sslrootcert=/run/input/ca.pem
+      PGPASSFILE: /run/secrets/pgpass
+      SPICEDB_GRPC_ADDR: ":${SPICEDB_GRPC_PORT:?}"
+      SPICEDB_HTTP_ADDR: ":${SPICEDB_HTTP_PORT:?}"
+      SPICEDB_HTTP_ENABLED: "true"
+      SPICEDB_GRPC_TLS_CERT_PATH: /run/input/server.pem
+      SPICEDB_GRPC_TLS_KEY_PATH: /run/input/server-key.pem
+      SPICEDB_HTTP_TLS_CERT_PATH: /run/input/server.pem
+      SPICEDB_HTTP_TLS_KEY_PATH: /run/input/server-key.pem
+    volumes:
+      - ${CA_CERT_FILE:?}:/run/input/ca.pem:ro
+      - ${SPICEDB_CERT_FILE:?}:/run/input/server.pem:ro
+      - ${SPICEDB_KEY_FILE:?}:/run/input/server-key.pem:ro
+      - ${SPICEDB_API_KEY_FILE:?}:/run/secrets/api-key:ro
+      - ${SPICEDB_SECRETS:?}/postgres.pgpass:/run/secrets/pgpass:ro
+      - ${SPICEDB_CONFIG:?}/spicedb/entrypoint.sh:/run/input/entrypoint.sh:ro
+    ports:
+      - "${SPICEDB_BIND_ADDRESS:?}:${SPICEDB_GRPC_PORT:?}:${SPICEDB_GRPC_PORT:?}"
+      - "${SPICEDB_BIND_ADDRESS:?}:${SPICEDB_HTTP_PORT:?}:${SPICEDB_HTTP_PORT:?}"
+    restart: unless-stopped

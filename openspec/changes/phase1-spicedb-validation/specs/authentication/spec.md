@@ -22,7 +22,7 @@ Scripts SHALL generate cryptographically secure credentials into dedicated files
 
 ### Requirement: SEC-002 File-based credentials
 
-Services SHALL prefer file-based credentials. Proposed OVR-001 permits process-local environment delivery of the SpiceDB API key and datastore URI only if native file loading is unavailable, verified and explicitly approved. CFG-008 applies to persisted configuration; secret-bearing command arguments and persisted DSNs remain prohibited.
+Services SHALL prefer file-based credentials. OVR-001 permits approved process-local environment delivery of the SpiceDB API key from a secret file. PostgreSQL password delivery SHALL use PGPASSFILE, subject to runtime verification. CFG-008 applies to persisted configuration; secret-bearing command arguments and persisted DSNs remain prohibited.
 
 #### Scenario: Credential inspection
 
