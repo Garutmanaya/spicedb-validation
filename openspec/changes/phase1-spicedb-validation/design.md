@@ -2,7 +2,7 @@
 
 ## Context
 
-Single-instance SpiceDB lab on Linux. Engineering constraints and paths are defined in `openspec/config.yaml`; behavior is defined in the capability specs.
+Single-instance SpiceDB lab on Linux. Engineering constraints and paths are defined in `docs/standards/`; behavior is defined in the capability specs.
 
 ## Goals / Non-Goals
 
@@ -18,7 +18,7 @@ Single-instance SpiceDB lab on Linux. Engineering constraints and paths are defi
 - **Authorization:** Model organization membership and explicit directional grants as relationships. Model individual purchase entitlements with native caveats and integer USD cents. The validation client requires both user and agent checks at a common valid snapshot; conditional or failed checks do not grant execution.
 - **Consistency:** Use write/delete ZedTokens for freshness-sensitive checks; use an exact snapshot for combined checks. Do not infer immediate revocation from latency-optimized reads.
 - **Lifecycle:** Function-oriented Bash entry points and shared libraries; track resource ownership before mutation. Isolate destructive tests. Record performance without arbitrary thresholds.
-- **Credential exception (OVR-001, proposed):** Prefer native file loading. If unavailable in the pinned version, permit only process-local environment delivery of the SpiceDB API key and datastore URI, including migrations. Dedicated files remain the source of truth. No secret values in persisted configuration, command arguments or evidence. Verify the mechanism before approval.
+- **Credential exception (OVR-001, approved):** Prefer native file loading. Use approved process-local environment delivery of the SpiceDB API key from its secret file. Use PGPASSFILE with a password-free datastore URI for migrations and server operation. Dedicated files remain the source of truth. No secret values in persisted configuration, command arguments or evidence. Local deployment evidence is recorded in issues.md; independent leakage audit remains pending.
 
 ## Risks / Trade-offs
 
@@ -31,5 +31,5 @@ Single-instance SpiceDB lab on Linux. Engineering constraints and paths are defi
 
 - Candidate versions: SpiceDB 1.57.0, PostgreSQL 17.12, Zed 1.2.1, OpenSpec 2.3.0. Verify image availability and compatibility before confirming pins.
 - Verify credential delivery, database authentication, API privileges, mTLS, rotation and auxiliary listeners.
-- Verify and approve OVR-001 before use; validate exact snapshot behavior during implementation.
+- Verify credential leakage and exact snapshot behavior during implementation.
 - Select benchmark workload and safe dependency ownership mechanism.

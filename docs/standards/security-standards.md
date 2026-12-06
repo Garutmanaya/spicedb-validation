@@ -1,0 +1,11 @@
+# Security standards
+
+- All service network communications MUST use TLS with peer server certificate chain and hostname verification. Local deployment uses a local CA. No plaintext API listeners or certificate verification bypasses in normal operation.
+- Enable native HTTPS and gRPC TLS for SpiceDB. PostgreSQL and migration connections MUST use sslmode=verify-full with the trusted CA. PostgreSQL MUST reject plaintext network connections. Auxiliary endpoints must be TLS-protected or disabled; investigate internal listeners and health checks explicitly.
+- Certificates must have appropriate SANs, validity and restrictive key permissions. Do not mount CA private keys into service containers.
+- Generate secrets using cryptographically secure mechanisms into dedicated files under SPICEDB_SECRETS. Store certificates and private keys under SPICEDB_CERTS. Configurations and .env reference filenames, never secret contents. Do not embed secrets in generated DSNs, Compose, scripts or configuration files, or pass them as command-line arguments.
+- Mount only necessary secret files, read-only where applicable. Restrict access by ownership and permissions. Preserve existing credentials during redeployment; never silently overwrite them. Prevent leakage through logs, reports, tracing and version control.
+- OVR-001 is approved only for SpiceDB API key delivery from a secret file into the process environment; see issues.md and the authentication specification. PostgreSQL uses PGPASSFILE with a password-free DSN. All other security constraints remain mandatory.
+- Verify native file-based SpiceDB credential support and PostgreSQL credential loading. If unsupported, document alternatives and obtain explicit approval before selecting a runtime mechanism; no silent environment-value fallback.
+- Validate API authentication and investigate administrative versus evaluation privilege separation, mTLS and certificate rotation. Do not claim production readiness without evidence.
+- Keep database ports unpublished; restrict local API exposure. Distinguish authenticated callers from user/agent identities represented in the authorization graph. Missing context and backend errors must not result in authorization grants.

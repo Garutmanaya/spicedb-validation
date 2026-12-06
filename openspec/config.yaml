@@ -1,149 +1,21 @@
-# Project: spicedb-validation
-# Purpose: Global engineering constraints and OpenSpec artifact rules.
-# Status: Working baseline; reconcile specifications after validation.
 schema: spec-driven
 
 context: |
-  PROJECT AND SCOPE
-  - Repository: spicedb-validation. The project validates standalone SpiceDB with PostgreSQL using Docker Compose on a local Linux host.
-  - Explain architecture, internal working details, component interactions, datastore behavior and security boundaries before implementation.
-  - Validate organization membership, agent-to-agent access, explicit cross-organization access, individual user permissions, transaction caveats, combined user/agent decisions, dynamic updates, revocation, persistence, tenant isolation and performance.
-  - Use representative Travel Mobility and Inventory Replenishment identities; no real user data or transactions.
-
-  SPECIFICATION GOVERNANCE
-  - Use OpenSpec spec-driven artifacts maintained manually with ChatGPT. No external coding agent is required.
-  - Use seven review iterations: global standards; proposal/design; deployment/configuration/scripting; security/datastore; authorization; validation/lifecycle/tasks; final audit.
-  - Implement against the working baseline; revise affected specifications with explicit approval when validation identifies necessary changes.
-  - Use SHALL/MUST for mandatory requirements, SHOULD for recommendations and MAY for options; use stable requirement IDs and measurable acceptance scenarios.
-  - Assign each detailed requirement one owning capability specification; reference rather than duplicate requirements across artifacts.
-  - Verify technical claims against official documentation for selected versions. Record unresolved capabilities and decisions explicitly; do not invent support or silently weaken requirements.
-  - Trace requirements to implementation tasks and validation evidence. Any deviation from approved specifications or layout requires explicit approval.
-  - Archive the completed change and synchronize baseline specifications only after successful implementation and validation.
-
-  APPROVED REPOSITORY LAYOUT
-  - Preserve the following layout. New paths or structural changes require explicit approval. Empty directories may be represented in the design until needed.
-    spicedb-validation/
-      README.md
-      LICENSE
-      .gitignore
-      .env.example
-      .shellcheckrc
-      .editorconfig
-      compose.yaml
-      openspec/
-        config.yaml
-        specs/
-        changes/
-          archive/
-          phase1-spicedb-validation/
-            .openspec.yaml
-            proposal.md
-            design.md
-            tasks.md
-            specs/
-              deployment/spec.md
-              configuration/spec.md
-              transport-security/spec.md
-              authentication/spec.md
-              datastore/spec.md
-              agent-authorization/spec.md
-              user-authorization/spec.md
-              contextual-authorization/spec.md
-              scripting/spec.md
-              validation/spec.md
-              lifecycle/spec.md
-      config/
-        postgres/
-        spicedb/
-        pki/
-      scripts/
-        deploy.sh
-        verify.sh
-        destroy.sh
-        lib/
-          common.sh
-          environment.sh
-          logging.sh
-          prerequisites.sh
-          certificates.sh
-          postgres.sh
-          spicedb.sh
-          cleanup.sh
-        validation/
-          verify-deployment.sh
-          verify-tls.sh
-          verify-authentication.sh
-          verify-datastore.sh
-          verify-agent-authorization.sh
-          verify-user-authorization.sh
-          verify-contextual-authorization.sh
-          verify-lifecycle.sh
-      schemas/
-      relationships/
-      tests/fixtures/
-
-  RUNTIME AND CONFIGURATION
-  - Keep only source, specifications, static templates and fixtures in Git. All generated project filesystem artifacts and active configuration reside outside the repository under SPICEDB_HOME. Docker-managed storage and host-installed dependencies are explicit exceptions and must be tracked.
-  - Use .env.example as the tracked configuration contract and an external active .env. Define all project deployment environment variables there; never store secret values there.
-  - Runtime directory contract (example home: ${HOME}/Testing/spicedb-home):
-    SPICEDB_HOME
-    SPICEDB_CONFIG=${SPICEDB_HOME}/config
-    SPICEDB_CERTS=${SPICEDB_HOME}/certs
-    SPICEDB_DATA=${SPICEDB_HOME}/data
-    SPICEDB_SECRETS=${SPICEDB_HOME}/secrets
-    SPICEDB_LOGS=${SPICEDB_HOME}/logs
-    SPICEDB_REPORTS=${SPICEDB_HOME}/reports
-    SPICEDB_STATE=${SPICEDB_HOME}/state
-    SPICEDB_TMP=${SPICEDB_HOME}/tmp
-  - Use underscore-separated environment names. Define configurable image versions, ports, hostnames, paths, certificate parameters, timeouts and retry settings in .env; no hardcoded deployment values or silent defaults in Compose or scripts. Fixed protocol identifiers and command syntax are not deployment parameters.
-  - Validate required variables and canonical runtime paths before mutation; reject paths inside the repository, unsafe roots, and escaping symlinks. Create runtime directories automatically. Keep generated logs, reports, temporary files, installation inventory and generated configurations outside Git.
-  - Use explicit --env-file and safe assignment parsing as defined by CFG-001 and CFG-003.
-
-  SECURITY AND SECRETS
-  - All service network communications MUST use TLS with peer server certificate chain and hostname verification. Local deployment uses a local CA. No plaintext API listeners or certificate verification bypasses in normal operation.
-  - Enable native HTTPS and gRPC TLS for SpiceDB. PostgreSQL and migration connections MUST use sslmode=verify-full with the trusted CA. PostgreSQL MUST reject plaintext network connections. Auxiliary endpoints must be TLS-protected or disabled; investigate internal listeners and health checks explicitly.
-  - Certificates must have appropriate SANs, validity and restrictive key permissions. Do not mount CA private keys into service containers.
-  - Generate secrets using cryptographically secure mechanisms into dedicated files under SPICEDB_SECRETS. Store certificates and private keys under SPICEDB_CERTS. Configurations and .env reference filenames, never secret contents. Do not embed secrets in generated DSNs, Compose, scripts or configuration files, or pass them as command-line arguments.
-  - Mount only necessary secret files, read-only where applicable. Restrict access by ownership and permissions. Preserve existing credentials during redeployment; never silently overwrite them. Prevent leakage through logs, reports, tracing and version control.
-  - Proposed OVR-001 in SEC-002 is the only credential-delivery exception; it requires explicit approval and pinned-version verification before use. All other security constraints remain mandatory.
-  - Verify native file-based SpiceDB credential support and PostgreSQL credential loading. If unsupported, document alternatives and obtain explicit approval before selecting a runtime mechanism; no silent environment-value fallback.
-  - Validate API authentication and investigate administrative versus evaluation privilege separation, mTLS and certificate rotation. Do not claim production readiness without evidence.
-  - Keep database ports unpublished; restrict local API exposure. Distinguish authenticated callers from user/agent identities represented in the authorization graph. Missing context and backend errors must not result in authorization grants.
-
-  DEPLOYMENT AND DATASTORE
-  - Pin container image versions; no latest tags. Document prerequisites and supported versions. Deployment must be reproducible and idempotent.
-  - PostgreSQL is the persistent datastore; use project-owned bind-mounted data under SPICEDB_DATA. Initialize migrations successfully before SpiceDB starts. Verify readiness and persistence across restart.
-  - Track project-owned Docker resources and dependencies installed by the project. Do not modify global Docker storage or unrelated host resources.
-
-  SHELL ENGINEERING
-  - Use Bash, Google Shell Style Guide conventions, ShellCheck and shfmt. Every shell file has a descriptive file header; every function has a header describing purpose, inputs, outputs/return status and side effects where applicable.
-  - All operational logic resides inside functions. Executable scripts have main() and only minimal bootstrap/entry-point statements outside functions; libraries contain no operational side effects when sourced.
-  - Use local variables, appropriate quoting, explicit error handling, meaningful exit codes and reusable libraries. Use strict mode in entry points with deliberate handling of expected failures. Never silently ignore errors or expose secrets through tracing.
-  - Validate inputs and paths, avoid eval and unsafe word splitting, and use cleanup traps where appropriate. All deployment, verification and destruction logic belongs under scripts/.
-  - All shell scripts must pass ShellCheck and shfmt checks; exceptions require documented approval.
-
-  VALIDATION AND LIFECYCLE
-  - Provide a simple README execution guide centered on deploy.sh, verify.sh and destroy.sh. Internal steps are orchestrated by functions.
-  - Validate positive and negative cases for TLS (including plaintext, untrusted CA, hostname mismatch and expired certificates), authentication, secret handling, persistence, authorization and cleanup. Negative tests may intentionally attempt invalid connections without weakening deployed security.
-  - Test purchase boundaries below, at and above USD 5000 using integer cents, missing caveat context, unauthorized agents/users, explicit cross-organization access and revocation under a documented consistency model.
-  - Record reproducible test results, requirement IDs, versions, and latency/throughput measurements without secrets. Record configured workload and measurements; no numerical threshold is imposed.
-  - Destroy must remove project-owned containers, networks, storage, generated files and project-exclusive installed dependencies safely. Preserve pre-existing packages, shared images/resources, source files and unrelated data. Track ownership before installation; do not use indiscriminate pruning or recursive deletion of unchecked paths.
-  - Require explicit confirmation for destructive cleanup; support repeated deployment/destruction and verify clean redeployment. Report failures and retained resources. Remove lifecycle inventory only after cleanup succeeds.
-  - Final acceptance occurs only after mandatory tests pass, evidence is recorded and no unapproved deviations remain.
+  Project: standalone SpiceDB validation on Linux using Docker Compose and PostgreSQL.
+  Use synthetic identities and native authorization APIs.
+  Global engineering standards are authoritative in docs/standards/; read the applicable documents before planning, implementing or validating changes.
+  Follow AGENTS.md. Keep requirements observable and use descriptive names.
+  Preserve approved behavior and obtain explicit approval for deviations.
 
 rules:
   proposal:
-    - State motivation, scope, exclusions, affected capabilities and measurable completion criteria.
-    - List unresolved decisions without presenting them as approved requirements.
+    - Identify affected capabilities, scope, exclusions and impacted global standards.
   design:
-    - Explain component architecture, permission evaluation, datastore behavior, communication paths and trust boundaries using simple accurate diagrams.
-    - Document alternatives, decisions, version-specific evidence, failure handling and unresolved security capabilities.
-    - Preserve the approved repository and runtime layout; reference owning specifications.
+    - Explain architecture, trust boundaries, decisions, alternatives and unresolved issues.
+    - Identify any proposed changes to global standards.
   specs:
-    - Use OpenSpec delta headings and Requirement/Scenario syntax; each requirement must have at least one testable scenario.
-    - Use stable requirement IDs, normative language and WHEN/THEN acceptance scenarios; include negative and boundary cases where applicable.
-    - Cover every applicable global constraint in its owning capability without duplicating detailed requirements.
+    - Use native OpenSpec delta headings and descriptive requirement names with testable scenarios.
+    - Prefer observable behavior; keep internal engineering conventions in global standards.
   tasks:
-    - Use numbered checkbox tasks grouped by dependency and capability, with requirement references and verification criteria.
-    - Include security, code quality, documentation, cleanup and final traceability checks; no implementation before baseline approval.
-    - Mark tasks complete only when implementation and required validation evidence exist.
+    - Use numbered checkbox tasks grouped by dependency.
+    - Include applicable standards updates, validation and evidence; mark complete only after verification.
