@@ -1,14 +1,22 @@
 # Project instructions
 
-Read `openspec/config.yaml`, the relevant current and active change specifications, and the applicable global standards before modifying the project.
+## Before making changes
 
-Global standards (mandatory):
+Read `openspec/config.yaml`, the relevant current specifications and active change artifacts, and the applicable engineering standards:
 
-- `docs/standards/project-structure.md`
-- `docs/standards/architecture.md`
-- `docs/standards/shell-coding-standards.md`
-- `docs/standards/python-coding-standards.md`
-- `docs/standards/security-standards.md`
-- `docs/standards/testing-standards.md`
+- [Project structure](docs/standards/project-structure.md)
+- [Architecture](docs/standards/architecture.md)
+- [Shell coding standards](docs/standards/shell-coding-standards.md)
+- [Python coding standards](docs/standards/python-coding-standards.md)
+- [Security standards](docs/standards/security-standards.md)
+- [Testing standards](docs/standards/testing-standards.md)
 
-Use the native OpenSpec spec-driven workflow. Do not silently override standards, add capabilities or change approved layout. Identify standards amendments in proposal/design and tasks and obtain approval. Preserve pending requirements and record blockers. Archive only after acceptance.
+## Change workflow
+
+- Use the native OpenSpec `spec-driven` workflow and artifact templates.
+- Keep engineering conventions in `docs/standards/` and observable behavior in capability specifications. Avoid duplicating requirements.
+- Identify affected standards in the proposal and design. Include approved standards updates in the tasks.
+- Obtain explicit approval before changing architecture, layout, capability boundaries or engineering standards.
+- Preserve approved behavior and pending requirements. Keep changes within the agreed scope.
+- Validate the implementation against the specifications and applicable standards. Record blockers; mark tasks complete only after verification.
+- Synchronize specifications and archive changes only after acceptance.

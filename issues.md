@@ -1,20 +1,22 @@
-# Implementation issues
+# Known issues
 
-| ID | Issue | Resolution / status |
-|---|---|---|
-| ISS-001 | Database password delivery | Workaround validated in local Step 5 deployment: password-free DSN and `PGPASSFILE` for migration and server operation. |
-| ISS-002 | API key file loading | OVR-001 approved for file-to-process-environment delivery using `SPICEDB_GRPC_PRESHARED_KEY`. Local deployment and HTTPS authentication verification passed; direct gRPC authentication validation remains pending. |
-| ISS-003 | API privilege separation | Shared privileged lab key only; no account-level key management. Verify actual API privileges. Open. |
-| ISS-004 | Administration UI | CLI/API for lab; no production UI implemented. Deferred. |
-| ISS-005 | Database role | Existing initialization user is superuser; restricted role remains pending. Open. |
-| ISS-006 | Incorrect HTTP authentication test expectation | Resolved. SpiceDB v1.57.0 returns HTTP 403 for an invalid preshared key, with gRPC status `PermissionDenied` (code 7) and message `invalid preshared key: invalid token`. The verification assertion was corrected from HTTP 401 to HTTP 403. Local verification passed after correction. |
+## Open
 
-## Security considerations
+- **API privilege separation:** The lab uses a shared privileged API key. Account-level key management is unavailable; API privileges still require verification.
+- **Datastore role:** PostgreSQL initialization uses a superuser. A restricted datastore role remains pending.
+- **Credential exposure:** Process-local credentials are visible to privileged inspection. Independent credential-exposure and container-permission audits remain pending.
+- **Validation coverage:** Persistence, restart, comprehensive negative security checks, quality gates and specification reconciliation remain incomplete. Direct gRPC verification was pending in the original issue record; confirm its current evidence before closing.
 
-Process-local credentials remain visible to privileged process inspection. The implementation is designed to keep credentials out of Compose configuration and command arguments. The debug image and host UID/GID mapping were used in the successful local deployment; independent credential-exposure and container-permission audits remain pending.
+## Deferred
 
-## Step 5 validation status
+- **Administration UI:** Use native CLI and API interfaces for the lab. A production administration UI is outside the current implementation.
 
-Local deployment and current verification tests passed, as reported by the operator. PostgreSQL verified TLS connectivity, plaintext rejection, hostname mismatch, missing CA and invalid password tests passed. SpiceDB HTTPS authentication and hostname rejection verification passed after the HTTP status assertion correction.
+## Resolved
 
-Direct gRPC authentication and TLS tests, restricted datastore privileges, persistence and restart tests, comprehensive negative security tests, quality gates and specification reconciliation remain pending. Passing the current verification suite does not establish full specification compliance.
+- **Database password delivery:** Local deployment validated a password-free DSN with `PGPASSFILE` for migration and server operation.
+- **API key delivery:** The approved exception permits loading the key from a private file into `SPICEDB_GRPC_PRESHARED_KEY` at process startup. Local deployment and HTTPS authentication checks passed. See the security standards for the exception constraints.
+- **Invalid API key response:** SpiceDB v1.57.0 returns HTTP 403 and gRPC `PermissionDenied` (code 7), rather than HTTP 401. The corrected HTTP assertion passed locally.
+
+## Validation evidence
+
+The operator reported successful PostgreSQL TLS connectivity and rejection of plaintext, hostname mismatch, missing CA and invalid password. SpiceDB HTTPS authentication and hostname rejection checks also passed. These results do not establish full specification compliance.
