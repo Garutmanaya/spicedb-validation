@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:${POSTGRES_VERSION:?}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_PASSWORD_FILE: /run/input/password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+      PGPORT: ${POSTGRES_PORT:?}
+      PGHOST: ${POSTGRES_HOST:?}
+    entrypoint: ["bash", "/run/project/postgres-entrypoint.sh"]
+    command: ["postgres", "-c", "config_file=/run/postgres-private/postgresql.conf"]
+    volumes:
+      - ${SPICEDB_DATA:?}/postgres:/var/lib/postgresql/data
+      - ${POSTGRES_CERT_FILE:?}:/run/input/server.pem:ro
+      - ${POSTGRES_KEY_FILE:?}:/run/input/server-key.pem:ro
+      - ${CA_CERT_FILE:?}:/run/input/ca.pem:ro
+      - ${POSTGRES_PASSWORD_FILE:?}:/run/input/password:ro
+      - ${SPICEDB_CONFIG:?}/postgres:/run/project:ro
+    tmpfs:
+      - /run/postgres-private
+    networks:
+      default:
+        aliases:
+          - ${POSTGRES_HOST:?}
