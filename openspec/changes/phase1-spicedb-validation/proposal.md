@@ -1,42 +1,40 @@
-# Phase 1: Secure SpiceDB deployment and validation
+# Proposal
 
 ## Why
 
-Validate standalone SpiceDB authorization semantics and secure, reproducible PostgreSQL-backed deployment.
+Validate native SpiceDB authorization in a standalone lab before integrating it into other systems. Establish a reproducible, secure deployment and verify authorization decisions, persistence and revocation using synthetic data.
 
 ## What Changes
 
-- Establish a Docker Compose deployment of SpiceDB backed by persistent PostgreSQL on Linux.
-- Establish local PKI, verified TLS on every service network path, and file-based secret management.
-- Separate tracked source and templates from external runtime state using the directory contract in `docs/standards/project-structure.md`.
-- Provide function-oriented Bash deployment, verification and destruction entry points, with ownership-aware cleanup and automated quality checks.
-- Validate organization membership, agent communication, explicit cross-organization access, user permissions, transaction caveats, combined decisions, relationship updates, revocation, persistence and tenant isolation.
-- Record latency and throughput under a documented workload; do not claim production capacity from local measurements.
-- Provide architecture explanations and a minimal execution guide.
+- Deploy SpiceDB with persistent PostgreSQL and verified TLS.
+- Provide deployment, verification and destruction entry points with external runtime configuration and ownership-aware cleanup.
+- Validate organization membership, agent access, user permissions and transaction limits, including combined decisions and relationship changes.
+- Record security, lifecycle and performance results under a documented workload.
+- Provide a minimal execution guide and architecture documentation.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `deployment`: reproducible pinned container deployment and readiness.
-- `configuration`: external environment and runtime paths, static templates and generated configuration.
-- `transport-security`: local CA, verified HTTPS, gRPC TLS and PostgreSQL TLS.
-- `authentication`: file-based credentials, caller authentication and privilege boundaries.
-- `datastore`: migrations, persistence and revision consistency.
-- `agent-authorization`: organization membership, agent access and explicit cross-organization grants.
-- `user-authorization`: individual permissions and combined user/agent decisions.
-- `contextual-authorization`: caveats and trusted transaction context.
-- `validation`: reproducible acceptance evidence and performance measurements.
-- `lifecycle`: idempotency, ownership tracking, destruction and redeployment.
+- `deployment`: Reproducible service deployment, migration ordering and readiness.
+- `configuration`: Explicit runtime configuration and safe path resolution.
+- `transport-security`: Verified TLS, certificate trust and rejection of insecure connections.
+- `authentication`: Credential handling, caller authentication and privilege boundaries.
+- `datastore`: Persistent authorization data, migration compatibility and revision consistency.
+- `agent-authorization`: Organization membership, agent invocation and scoped external grants.
+- `user-authorization`: Individual permissions and combined user and agent decisions.
+- `contextual-authorization`: Transaction caveats and trusted context.
+- `validation`: Repeatable verification, acceptance evidence and performance measurements.
+- `lifecycle`: Resource ownership, destruction, recovery and redeployment.
 
 ### Modified Capabilities
 
-None. This is the initial change; no established capability specifications are assumed.
+None — this is the initial change.
 
 ## Impact
 
-- Repository: preserve the exact approved layout in `docs/standards/project-structure.md`.
-- Runtime: external `SPICEDB_HOME`, project-owned Docker resources and tracked host dependencies.
-- Interfaces: native SpiceDB HTTPS and gRPC APIs; PostgreSQL remains private to the deployment.
-- Dependencies: Docker Compose, PostgreSQL, SpiceDB, local PKI tooling and validation tooling; versions and installation policy require subsequent approval.
-- Security: local CA trust, verified service connections, restricted credential access and fail-closed authorization handling.
+- **Code:** `compose.yaml`, `config/`, `scripts/`, `schemas/` and `relationships/`.
+- **Interfaces:** Native SpiceDB HTTPS and gRPC APIs; private PostgreSQL connections.
+- **Runtime:** External `SPICEDB_HOME`, project-owned Docker resources and tracked dependencies.
+- **Dependencies:** Docker Compose, SpiceDB, PostgreSQL, PKI and validation tooling. Confirm approved versions before acceptance.
+- **Documentation:** `README.md`, `issues.md` and applicable engineering standards under `docs/standards/`.
