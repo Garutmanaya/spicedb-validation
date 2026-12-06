@@ -1,91 +1,77 @@
-# Project structure
+# Project Structure
 
-Approved layout (includes pending paths; presence does not imply implementation).
+## Repository layout
 
-- Preserve the following layout. New paths or structural changes require explicit approval. Empty directories may be represented in the design until needed.
-  spicedb-validation/
-    AGENTS.md
-    issues.md
-    docs/standards/
-    README.md
-    LICENSE
-    .gitignore
-    .env.example
-    .shellcheckrc
-    .editorconfig
-    compose.yaml
-    openspec/
-      config.yaml
-      specs/
-      changes/
-        archive/
-        phase1-spicedb-validation/
-          .openspec.yaml
-          proposal.md
-          design.md
-          tasks.md
-          specs/
-            deployment/spec.md
-            configuration/spec.md
-            transport-security/spec.md
-            authentication/spec.md
-            datastore/spec.md
-            agent-authorization/spec.md
-            user-authorization/spec.md
-            contextual-authorization/spec.md
-            validation/spec.md
-            lifecycle/spec.md
-    config/
-      postgres/
-      spicedb/
-      pki/
-    scripts/
-      deploy.sh
-      verify.sh
-      destroy.sh
-      lib/
-        common.sh
-        environment.sh
-        logging.sh
-        prerequisites.sh
-        certificates.sh
-        postgres.sh
-        spicedb.sh
-        cleanup.sh
-      validation/
-        postgres-entrypoint.sh
-        spicedb-entrypoint.sh
-        security-probes.py
-        verify-postgres-container.sh
-        verify-security.sh
-        verify-quality.sh
-        verify-deployment.sh
-        verify-tls.sh
-        verify-authentication.sh
-        verify-datastore.sh
-        verify-agent-authorization.sh
-        verify-user-authorization.sh
-        verify-contextual-authorization.sh
-        verify-lifecycle.sh
-    schemas/
-    relationships/
-    tests/fixtures/
+```text
+spicedb-validation/
+  AGENTS.md          # coding agent instructions
+  README.md          # project usage
+  LICENSE
+  issues.md          # known issues and exceptions
+  .gitignore
+  .env.example       # deployment configuration template
+  .editorconfig
+  .shellcheckrc
+  compose.yaml       # service definitions
+  docs/
+    standards/       # global engineering standards
+  openspec/
+    config.yaml      # project context and artifact rules
+    specs/           # current capability specifications
+    changes/         # active changes
+      archive/       # completed changes
+  config/
+    postgres/        # PostgreSQL configuration templates
+    spicedb/         # SpiceDB configuration templates
+    pki/             # certificate configuration templates
+  scripts/
+    deploy.sh        # deployment entry point
+    verify.sh        # verification entry point
+    destroy.sh       # destruction entry point
+    lib/             # reusable shell functions
+    validation/      # component entry points and validation scripts
+  schemas/           # SpiceDB authorization schemas
+  relationships/     # synthetic relationship fixtures
+  tests/
+    fixtures/        # test fixtures
+```
 
+## Repository conventions
 
-## Runtime and configuration
+- Preserve the approved layout. Get explicit approval before adding paths or changing the structure.
+- Keep operational entry points under `scripts/`, reusable shell functions under `scripts/lib/`, and component entry points and validation scripts under `scripts/validation/`.
+- Keep static service configuration templates under `config/`.
+- Follow the native OpenSpec directory structure for specifications, changes and archives.
+- Create approved directories and files as needed; the layout includes pending implementation paths.
+- Track source, documentation, specifications, static templates and fixtures in Git. Keep active configuration and generated runtime artifacts outside the repository.
 
-- Keep only source, specifications, static templates and fixtures in Git. All generated project filesystem artifacts and active configuration reside outside the repository under SPICEDB_HOME. Docker-managed storage and host-installed dependencies are explicit exceptions and must be tracked.
-- Use .env.example as the tracked configuration contract and an external active .env. Define all project deployment environment variables there; never store secret values there.
-- Runtime directory contract (example home: ${HOME}/Testing/spicedb-home):
-  SPICEDB_HOME
-  SPICEDB_CONFIG=${SPICEDB_HOME}/config
-  SPICEDB_CERTS=${SPICEDB_HOME}/certs
-  SPICEDB_DATA=${SPICEDB_HOME}/data
-  SPICEDB_SECRETS=${SPICEDB_HOME}/secrets
-  SPICEDB_LOGS=${SPICEDB_HOME}/logs
-  SPICEDB_REPORTS=${SPICEDB_HOME}/reports
-  SPICEDB_STATE=${SPICEDB_HOME}/state
-  SPICEDB_TMP=${SPICEDB_HOME}/tmp
-- Use underscore-separated environment names. Define configurable image versions, ports, hostnames, paths, certificate parameters, timeouts and retry settings in .env; no hardcoded deployment values or silent defaults in Compose or scripts. Fixed protocol identifiers and command syntax are not deployment parameters.
-- Validate required variables and canonical runtime paths before mutation; reject paths inside the repository, unsafe roots, and escaping symlinks. Create runtime directories automatically. Keep generated logs, reports, temporary files, installation inventory and generated configurations outside Git.
-- Use explicit --env-file and safe assignment parsing as defined by External environment file and Safe configuration parsing.
+## Runtime layout
+
+Example runtime root: `${HOME}/Testing/spicedb-home`.
+
+```text
+SPICEDB_HOME/
+  config/            # SPICEDB_CONFIG: generated configuration
+  certs/             # SPICEDB_CERTS: certificates and keys
+  data/              # SPICEDB_DATA: persistent service data
+  secrets/           # SPICEDB_SECRETS: credential files
+  logs/              # SPICEDB_LOGS: logs
+  reports/           # SPICEDB_REPORTS: verification reports
+  state/             # SPICEDB_STATE: installation inventory and state
+  tmp/               # SPICEDB_TMP: temporary files
+```
+
+- Keep generated project filesystem artifacts and active configuration under `SPICEDB_HOME`, outside the repository.
+- Resolve each runtime directory from its configured environment variable. Use the layout above as the directory contract.
+- Validate required variables and canonical runtime paths before modifying the filesystem. Reject repository-local paths, unsafe roots and escaping symlinks.
+- Create runtime directories automatically.
+- Track Docker-managed storage and host-installed dependencies as explicit exceptions to the runtime layout.
+
+## Configuration conventions
+
+- Use `.env.example` as the tracked configuration contract and an external active `.env` under `SPICEDB_HOME`.
+- Define all project deployment environment variables in the configuration contract. Use underscore-separated names.
+- Configure image versions, ports, hostnames, paths, certificate parameters, timeouts and retry settings through `.env`. Never hardcode deployment values or use silent defaults in Compose or scripts.
+- Keep fixed protocol identifiers and command syntax in source code.
+- Never store secret values in `.env` or commit active configuration to Git.
+- Pass the environment file explicitly using `--env-file`. Follow the configuration specification for safe assignment parsing.
