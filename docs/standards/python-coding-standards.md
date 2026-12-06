@@ -1,5 +1,22 @@
-# Python coding standards
+# Python Coding Standards
 
-Python is used by the existing security probe. Use a project-local environment under SPICEDB_HOME, managed with uv and a standard pyproject.toml dependency declaration and lockfile. This is an engineering standard for subsequent implementation, not a new system capability. No additional dependency or quality tool is selected by this reorganization.
+## Language and tooling
 
-Apply the existing project-wide rules for safe input handling, explicit failures, reusable functions, and protection of secrets. Keep generated environment files outside the repository.
+- Python for validation probes.
+- Manage dependencies with uv, `pyproject.toml` and a lockfile.
+- Keep the virtual environment under `SPICEDB_HOME`. Do not install project dependencies globally.
+
+## Conventions
+
+- Place executable logic in `main()` and use an `if __name__ == "__main__"` guard.
+- Keep reusable operations in functions; avoid duplicating logic.
+- Use `pathlib.Path` for filesystem operations.
+- Read runtime configuration from the configured environment. Follow `project-structure.md` for file placement.
+- Handle expected exceptions explicitly and return a nonzero exit status on failure.
+- Close network connections and channels even when operations fail.
+
+## Security
+
+- Follow `security-standards.md` for credential handling and transport security.
+- Read credentials from configured secret files; never include secret values in diagnostic output.
+- Report failures without exposing credentials or sensitive response content.

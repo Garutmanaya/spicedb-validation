@@ -1,11 +1,31 @@
 # Security standards
 
-- All service network communications MUST use TLS with peer server certificate chain and hostname verification. Local deployment uses a local CA. No plaintext API listeners or certificate verification bypasses in normal operation.
-- Enable native HTTPS and gRPC TLS for SpiceDB. PostgreSQL and migration connections MUST use sslmode=verify-full with the trusted CA. PostgreSQL MUST reject plaintext network connections. Auxiliary endpoints must be TLS-protected or disabled; investigate internal listeners and health checks explicitly.
-- Certificates must have appropriate SANs, validity and restrictive key permissions. Do not mount CA private keys into service containers.
-- Generate secrets using cryptographically secure mechanisms into dedicated files under SPICEDB_SECRETS. Store certificates and private keys under SPICEDB_CERTS. Configurations and .env reference filenames, never secret contents. Do not embed secrets in generated DSNs, Compose, scripts or configuration files, or pass them as command-line arguments.
-- Mount only necessary secret files, read-only where applicable. Restrict access by ownership and permissions. Preserve existing credentials during redeployment; never silently overwrite them. Prevent leakage through logs, reports, tracing and version control.
-- OVR-001 is approved only for SpiceDB API key delivery from a secret file into the process environment; see issues.md and the authentication specification. PostgreSQL uses PGPASSFILE with a password-free DSN. All other security constraints remain mandatory.
-- Verify native file-based SpiceDB credential support and PostgreSQL credential loading. If unsupported, document alternatives and obtain explicit approval before selecting a runtime mechanism; no silent environment-value fallback.
-- Validate API authentication and investigate administrative versus evaluation privilege separation, mTLS and certificate rotation. Do not claim production readiness without evidence.
-- Keep database ports unpublished; restrict local API exposure. Distinguish authenticated callers from user/agent identities represented in the authorization graph. Missing context and backend errors must not result in authorization grants.
+## Network security
+
+- Use TLS for all service network communications. Verify the server certificate chain and hostname against the trusted CA.
+- Enable native HTTPS and gRPC TLS for SpiceDB. Use `sslmode=verify-full` for PostgreSQL server and migration connections.
+- Reject plaintext network connections. Protect auxiliary endpoints with TLS or disable them. Never bypass certificate verification during normal operation.
+- Keep PostgreSQL ports unpublished and restrict local API exposure.
+
+## Certificate management
+
+- Use a local CA for local deployments. Store certificates and private keys under `SPICEDB_CERTS`.
+- Use appropriate subject alternative names, certificate validity periods and restrictive private key permissions.
+- Never mount CA private keys into service containers.
+
+## Credential management
+
+- Generate credentials using cryptographically secure mechanisms. Store them in dedicated files under `SPICEDB_SECRETS`.
+- Reference credential filenames in configuration and `.env`, not secret values. Keep secrets out of DSNs, Compose files, scripts, configuration files and command arguments.
+- Mount only required secret files, read-only where applicable. Restrict access through ownership and permissions.
+- Preserve existing credentials during redeployment. Never silently overwrite them or expose them through logs, reports, tracing or version control.
+- Use `PGPASSFILE` with a password-free PostgreSQL DSN.
+- Limit the approved `OVR-001` exception to SpiceDB API key delivery from a secret file into the server process environment. See `issues.md` and the authentication specification.
+- Verify native credential-loading support before changing delivery mechanisms. Document unsupported mechanisms and obtain approval for alternatives. Never silently fall back to environment values.
+
+## Authorization
+
+- Distinguish authenticated callers from user and agent identities in the authorization graph.
+- Fail closed on missing authorization context and backend errors.
+- Do not assume administrative and evaluation privileges are separated. Verify API privileges before claiming separation.
+- Track unresolved security investigations, including auxiliary listeners, health checks, credential loading, mTLS and certificate rotation, in the active change artifacts. Do not claim production readiness without verification evidence.
