@@ -17,10 +17,12 @@ context: |
 
 rules:
   proposal:
-    - Name capabilities for cohesive system behavior, not implementation tasks or technologies.
+    - Follow the specification organization conventions in docs/standards/project-structure.md.
+    - Review current specifications and active changes before declaring capabilities.
     - List modified capabilities only when their requirements change.
     - Identify affected code, dependencies and global standards.
   specs:
+    - Use the exact capability paths declared in the proposal and follow docs/standards/project-structure.md.
     - Follow the native delta template; include Purpose for new capabilities only.
     - Use descriptive requirement and scenario names without custom requirement identifiers.
     - Specify observable behavior with testable scenarios.
