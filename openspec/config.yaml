@@ -1,21 +1,33 @@
 schema: spec-driven
 
 context: |
-  Project: standalone SpiceDB validation on Linux using Docker Compose and PostgreSQL.
-  Use synthetic identities and native authorization APIs.
-  Global engineering standards are authoritative in docs/standards/; read the applicable documents before planning, implementing or validating changes.
-  Follow AGENTS.md. Keep requirements observable and use descriptive names.
-  Preserve approved behavior and obtain explicit approval for deviations.
+  Project: SpiceDB Validation
+  Description: Standalone validation of native SpiceDB authorization behavior on Linux using synthetic identities and relationships.
+
+  Engineering standards:
+  - Follow AGENTS.md and read the applicable documents under docs/standards/ before planning, implementing or verifying changes.
+  - Keep technology, architecture, directory layout, coding, security and testing conventions in those documents.
+  - Preserve approved behavior and obtain explicit approval for deviations.
+
+  Product language:
+  - Write proposals and specs in observable system behavior language.
+  - Describe requirements and expected outcomes using descriptive names.
+  - Keep internal implementation mechanisms in design.md or tasks.md unless they are part of the system contract.
+  - Do not duplicate global engineering standards in capability specifications.
 
 rules:
   proposal:
-    - Identify affected capabilities, scope, exclusions and impacted global standards.
-  design:
-    - Explain architecture, trust boundaries, decisions, alternatives and unresolved issues.
-    - Identify any proposed changes to global standards.
+    - Name capabilities for cohesive system behavior, not implementation tasks or technologies.
+    - List modified capabilities only when their requirements change.
+    - Identify affected code, dependencies and global standards.
   specs:
-    - Use native OpenSpec delta headings and descriptive requirement names with testable scenarios.
-    - Prefer observable behavior; keep internal engineering conventions in global standards.
+    - Follow the native delta template; include Purpose for new capabilities only.
+    - Use descriptive requirement and scenario names without custom requirement identifiers.
+    - Specify observable behavior with testable scenarios.
+  design:
+    - Document decisions, alternatives, trust boundaries and trade-offs without restating the proposal.
+    - Reuse existing components and conventions; identify proposed standards changes and unresolved issues.
   tasks:
-    - Use numbered checkbox tasks grouped by dependency.
-    - Include applicable standards updates, validation and evidence; mark complete only after verification.
+    - Group numbered checkbox tasks by implementation dependency.
+    - Include applicable standards updates, validation and evidence.
+    - Mark tasks complete only after verification.
