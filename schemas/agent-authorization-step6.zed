@@ -1,0 +1,9 @@
+definition agent {
+    relation owner: organization
+    relation external_caller: agent
+    permission invoke = owner->member + external_caller
+}
+
+definition organization {
+    relation member: agent
+}

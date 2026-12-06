@@ -1,0 +1,132 @@
+[
+  {
+    "resource": {
+      "objectType": "organization",
+      "objectId": "travel-mobility"
+    },
+    "relation": "member",
+    "subject": {
+      "object": {
+        "objectType": "agent",
+        "objectId": "travel-orchestrator"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "travel-orchestrator"
+    },
+    "relation": "owner",
+    "subject": {
+      "object": {
+        "objectType": "organization",
+        "objectId": "travel-mobility"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "organization",
+      "objectId": "travel-mobility"
+    },
+    "relation": "member",
+    "subject": {
+      "object": {
+        "objectType": "agent",
+        "objectId": "airline-agent"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "airline-agent"
+    },
+    "relation": "owner",
+    "subject": {
+      "object": {
+        "objectType": "organization",
+        "objectId": "travel-mobility"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "organization",
+      "objectId": "travel-mobility"
+    },
+    "relation": "member",
+    "subject": {
+      "object": {
+        "objectType": "agent",
+        "objectId": "hotel-agent"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "hotel-agent"
+    },
+    "relation": "owner",
+    "subject": {
+      "object": {
+        "objectType": "organization",
+        "objectId": "travel-mobility"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "organization",
+      "objectId": "inventory-replenishment"
+    },
+    "relation": "member",
+    "subject": {
+      "object": {
+        "objectType": "agent",
+        "objectId": "inventory-orchestrator"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "inventory-orchestrator"
+    },
+    "relation": "owner",
+    "subject": {
+      "object": {
+        "objectType": "organization",
+        "objectId": "inventory-replenishment"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "organization",
+      "objectId": "inventory-replenishment"
+    },
+    "relation": "member",
+    "subject": {
+      "object": {
+        "objectType": "agent",
+        "objectId": "supplier-agent"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "supplier-agent"
+    },
+    "relation": "owner",
+    "subject": {
+      "object": {
+        "objectType": "organization",
+        "objectId": "inventory-replenishment"
+      }
+    }
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "airline-agent"
+    },
+    "relation": "searcher",
+    "subject": {
+      "object": {
+        "objectType": "user",
+        "objectId": "user-a"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "airline-agent"
+    },
+    "relation": "purchaser",
+    "subject": {
+      "object": {
+        "objectType": "user",
+        "objectId": "user-a"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "airline-agent"
+    },
+    "relation": "searcher",
+    "subject": {
+      "object": {
+        "objectType": "user",
+        "objectId": "user-b"
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "airline-agent"
+    },
+    "relation": "purchaser",
+    "subject": {
+      "object": {
+        "objectType": "user",
+        "objectId": "user-b"
+      }
+    },
+    "optionalCaveat": {
+      "caveatName": "purchase_limit",
+      "context": {
+        "limit": 500000
+      }
+    }
+  },
+  {
+    "resource": {
+      "objectType": "agent",
+      "objectId": "airline-agent"
+    },
+    "relation": "searcher",
+    "subject": {
+      "object": {
+        "objectType": "user",
+        "objectId": "user-c"
+      }
+    }
+  }
+]

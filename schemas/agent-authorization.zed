@@ -1,0 +1,19 @@
+definition organization {
+    relation member: agent
+}
+
+definition agent {
+    relation owner: organization
+    relation external_caller: agent
+    relation searcher: user
+    relation purchaser: user | user with purchase_limit
+    permission search = searcher
+    permission purchase = purchaser
+    permission invoke = owner->member + external_caller
+}
+
+definition user {}
+
+caveat purchase_limit(amount int, limit int) {
+    amount > 0 && amount <= limit
+}

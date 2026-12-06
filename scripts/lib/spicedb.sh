@@ -60,13 +60,7 @@ verify_spicedb() {
   key=$(cat "$SPICEDB_API_KEY_FILE")
   wait_spicedb || return 1
   code=$(spicedb_http invalid-key "$SPICEDB_HOST") || return 1
-
-  [[ $code == 403 ]] || {
-    fail "Invalid API key test failed: HTTP $code (expected 403)"
-    return 1
-  }
-  printf 'PASS: Invalid API key rejected (HTTP 403)\n'
-
+  [[ $code == 403 ]] || { fail 'Invalid API key was not rejected as expected'; return 1; }
   if spicedb_http "$key" invalid.example >/dev/null 2>&1; then
     fail 'Unexpected successful TLS connection with wrong hostname'; return 1
   fi
