@@ -55,6 +55,8 @@ spicedb-validation/
 - Declare capability paths in `proposal.md` and use the same paths under the change's `specs/` directory. Keep accepted specifications under `openspec/specs/`.
 - Keep engineering conventions in `docs/standards/`, implementation decisions in `design.md` and implementation activities in `tasks.md`.
 - Do not create capability specifications for documentation, tooling or refactoring changes that preserve system behavior. Follow the native OpenSpec workflow for changes without specification deltas.
+- Define capability boundaries by observable system behavior, not implementation independence or deployment boundaries.
+- Allow dependencies between capabilities. Define implementation sequencing and dependencies in design.md and tasks.md.
 
 ## Runtime layout
 
