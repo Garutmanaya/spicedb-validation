@@ -16,20 +16,17 @@ Validate native SpiceDB authorization in a standalone lab before integrating it 
 
 ### New Capabilities
 
-- `deployment`: Reproducible service deployment, migration ordering and readiness.
-- `configuration`: Explicit runtime configuration and safe path resolution.
-- `transport-security`: Verified TLS, certificate trust and rejection of insecure connections.
-- `authentication`: Credential handling, caller authentication and privilege boundaries.
-- `datastore`: Persistent authorization data, migration compatibility and revision consistency.
+- `standalone-deployment`: Repeatable local deployment, external configuration, readiness and ownership-aware removal.
+- `secure-communication`: Verified TLS, certificate trust and restricted network exposure.
+- `api-authentication`: Caller authentication, credential protection and privilege verification.
+- `authorization-persistence`: Persistent authorization schemas and relationships, migration compatibility and restricted datastore access.
 - `agent-authorization`: Organization membership, agent invocation and scoped external grants.
-- `user-authorization`: Individual permissions and combined user and agent decisions.
-- `contextual-authorization`: Transaction caveats and trusted context.
-- `validation`: Repeatable verification, acceptance evidence and performance measurements.
-- `lifecycle`: Resource ownership, destruction, recovery and redeployment.
+- `user-authorization`: Individual permissions, resource scope and combined user and agent decisions.
+- `contextual-authorization`: Transaction caveats, purchase limits and trusted context.
+- `authorization-consistency`: Revision-aware decisions, revocation consistency and fail-closed behavior.
+- `automated-validation`: Repeatable verification, recorded evidence and configurable performance measurements.
 
 ### Modified Capabilities
-
-None — this is the initial change.
 
 ## Impact
 
