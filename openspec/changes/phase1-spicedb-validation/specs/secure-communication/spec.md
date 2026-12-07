@@ -72,7 +72,7 @@ Private keys SHALL have restrictive ownership and permissions; service container
 
 ### Requirement: Certificate lifecycle
 
-Redeployment SHALL preserve valid certificates; expired or invalid certificates SHALL block readiness. Rotation and reload behavior SHALL be documented for the pinned versions.
+Redeployment SHALL preserve valid certificates; expired or invalid certificates SHALL block readiness. Rotation and reload support remains subject to version-specific investigation under the security standards.
 
 #### Scenario: Repeated deployment
 
@@ -83,6 +83,11 @@ Redeployment SHALL preserve valid certificates; expired or invalid certificates 
 
 - **WHEN** a required certificate is expired
 - **THEN** deployment fails or requires an explicitly approved renewal operation
+
+#### Scenario: Other invalid certificate
+
+- **WHEN** a required certificate has an invalid chain or mismatched endpoint identity
+- **THEN** readiness is blocked until the certificate is corrected through an approved operation
 
 ### Requirement: Local network exposure
 

@@ -12,7 +12,7 @@ Purchase amounts SHALL be positive integer USD cents from trusted synthetic fixt
 
 #### Scenario: Invalid input
 
-- **WHEN** a purchase amount is missing, fractional, nonpositive or not denominated in USD
+- **WHEN** a purchase amount is missing, malformed (including nonnumeric input), fractional, nonpositive or not denominated in USD
 - **THEN** the validation client denies the operation
 
 ### Requirement: Conditional purchase limit
@@ -36,7 +36,7 @@ User B purchase entitlement SHALL use a native SpiceDB caveat with a relationshi
 
 ### Requirement: Unrestricted entitlement
 
-User A SHALL be permitted to purchase above 500000 cents with valid transaction inputs; User C SHALL remain denied regardless of amount.
+The purchase entitlements defined in `user-authorization` SHALL remain effective across valid transaction amounts.
 
 #### Scenario: Above limit
 

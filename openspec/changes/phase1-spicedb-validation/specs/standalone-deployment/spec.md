@@ -7,6 +7,7 @@ Provide repeatable local deployment, external configuration, service readiness a
 ## ADDED Requirements
 
 ### Requirement: Compose deployment
+
 The deployment SHALL run standalone SpiceDB and PostgreSQL on a local Linux host using Docker Compose.
 
 #### Scenario: Clean deployment
@@ -15,7 +16,8 @@ The deployment SHALL run standalone SpiceDB and PostgreSQL on a local Linux host
 - **THEN** both services become ready and SpiceDB uses PostgreSQL
 
 ### Requirement: Pinned versions
-All container images and project-installed tool versions SHALL be explicitly pinned and documented with supported prerequisite versions.
+
+Deployment SHALL use the pinned images and tool versions defined by the applicable engineering standards and documented configuration.
 
 #### Scenario: Version inspection
 
@@ -23,6 +25,7 @@ All container images and project-installed tool versions SHALL be explicitly pin
 - **THEN** no floating image tags or unpinned project-installed tools are present
 
 ### Requirement: Prerequisite checks
+
 Deployment SHALL check required tools, supported versions and Docker access before starting services.
 
 #### Scenario: Missing prerequisite
@@ -35,7 +38,13 @@ Deployment SHALL check required tools, supported versions and Docker access befo
 - **WHEN** required tools are already installed and compatible
 - **THEN** deployment reuses them without reinstalling them
 
+#### Scenario: Docker access unavailable
+
+- **WHEN** the caller cannot access Docker
+- **THEN** deployment reports the failure and does not start services
+
 ### Requirement: Migration ordering
+
 SpiceDB SHALL start only after PostgreSQL is ready and datastore migration succeeds.
 
 #### Scenario: Failed migration
@@ -43,7 +52,13 @@ SpiceDB SHALL start only after PostgreSQL is ready and datastore migration succe
 - **WHEN** migration exits unsuccessfully
 - **THEN** SpiceDB does not start and deployment returns failure
 
+#### Scenario: Successful ordered startup
+
+- **WHEN** PostgreSQL becomes ready and migration succeeds
+- **THEN** SpiceDB starts only after both conditions are satisfied
+
 ### Requirement: Readiness
+
 Deployment SHALL report success only when required services pass readiness checks within configured timeouts.
 
 #### Scenario: Readiness timeout
@@ -52,7 +67,8 @@ Deployment SHALL report success only when required services pass readiness check
 - **THEN** deployment exits nonzero with a diagnostic
 
 ### Requirement: Repeatable deployment
-Redeployment SHALL preserve existing persistent data and credentials and avoid duplicate project resources.
+
+Redeployment SHALL avoid duplicate project resources and satisfy data preservation in `authorization-persistence` and credential preservation in `api-authentication`.
 
 #### Scenario: Repeated deployment
 
@@ -60,6 +76,7 @@ Redeployment SHALL preserve existing persistent data and credentials and avoid d
 - **THEN** the existing data and credentials remain unchanged and no duplicate resources exist
 
 ### Requirement: Execution guide
+
 README.md SHALL provide concise configuration and execution instructions for deploy.sh, verify.sh and destroy.sh.
 
 #### Scenario: Documented workflow
@@ -68,6 +85,7 @@ README.md SHALL provide concise configuration and execution instructions for dep
 - **THEN** the three entry points can be invoked without manually running internal scripts
 
 ### Requirement: External environment file
+
 All entry points SHALL use the same explicitly supplied external .env file through a --env-file argument.
 
 #### Scenario: Missing environment file
@@ -76,7 +94,8 @@ All entry points SHALL use the same explicitly supplied external .env file throu
 - **THEN** it exits nonzero before mutating resources
 
 ### Requirement: Configuration contract
-The tracked .env.example SHALL document every required deployment variable, including versions, addresses, ports, paths, certificate parameters, timeouts and retries.
+
+The tracked `.env.example` SHALL expose every required deployment variable according to `docs/standards/project-structure.md`.
 
 #### Scenario: Contract review
 
@@ -84,6 +103,7 @@ The tracked .env.example SHALL document every required deployment variable, incl
 - **THEN** every configurable deployment parameter is declared in .env.example
 
 ### Requirement: Safe configuration parsing
+
 Environment loading SHALL accept only the documented assignment and variable-reference syntax, without executing shell code or accepting duplicate or unknown project keys.
 
 #### Scenario: Executable input
@@ -101,8 +121,14 @@ Environment loading SHALL accept only the documented assignment and variable-ref
 - **WHEN** a quoted runtime path references HOME or an earlier declared variable
 - **THEN** the reference resolves without shell execution
 
+#### Scenario: Unknown key
+
+- **WHEN** the environment file contains an unknown project key
+- **THEN** loading rejects the file before mutation
+
 ### Requirement: Required values
-Required deployment values SHALL be validated before mutation, without hardcoded values or silent defaults in scripts or Compose.
+
+Required deployment values SHALL be validated before mutation and resolved according to the configuration conventions in `docs/standards/project-structure.md`.
 
 #### Scenario: Invalid configuration
 
@@ -110,14 +136,21 @@ Required deployment values SHALL be validated before mutation, without hardcoded
 - **THEN** execution fails before creating or changing resources
 
 ### Requirement: Runtime directory contract
-All generated project filesystem artifacts SHALL reside outside Git under SPICEDB_HOME, using SPICEDB_CONFIG, SPICEDB_CERTS, SPICEDB_DATA, SPICEDB_SECRETS, SPICEDB_LOGS, SPICEDB_REPORTS, SPICEDB_STATE and SPICEDB_TMP as defined in `docs/standards/project-structure.md`.
+
+Deployment SHALL create the configured runtime directories and keep generated artifacts and active configuration outside the repository according to `docs/standards/project-structure.md`.
 
 #### Scenario: Runtime initialization
 
 - **WHEN** deployment initializes a fresh runtime home
 - **THEN** all configured directories are created outside the repository
 
+#### Scenario: Repository comparison
+
+- **WHEN** deployment and verification complete
+- **THEN** no generated files or unauthorized paths appear in the repository
+
 ### Requirement: Path containment
+
 Runtime paths SHALL be validated canonically before creation or deletion; unsafe roots, repository paths and escaping symlinks SHALL be rejected.
 
 #### Scenario: Escaping path
@@ -135,15 +168,8 @@ Runtime paths SHALL be validated canonically before creation or deletion; unsafe
 - **WHEN** SPICEDB_HOME resolves to the filesystem root or the user home itself
 - **THEN** execution fails before mutation
 
-### Requirement: Repository integrity
-Generated files and active configuration SHALL remain outside the repository in accordance with `docs/standards/project-structure.md`.
-
-#### Scenario: Repository comparison
-
-- **WHEN** deployment and verification complete
-- **THEN** no generated files or unauthorized paths appear in the repository
-
 ### Requirement: Consistent variable resolution
+
 Scripts and Compose SHALL use identical resolved deployment values from the selected environment file; inherited environment values SHALL NOT silently override them.
 
 #### Scenario: Conflicting environment
@@ -152,6 +178,7 @@ Scripts and Compose SHALL use identical resolved deployment values from the sele
 - **THEN** the file value is used consistently or execution rejects the conflict
 
 ### Requirement: Runtime path argument handling
+
 Scripts SHALL handle valid runtime paths containing spaces without unintended argument expansion.
 
 #### Scenario: Input with spaces
@@ -160,6 +187,7 @@ Scripts SHALL handle valid runtime paths containing spaces without unintended ar
 - **THEN** the path is handled as a single argument without unintended expansion
 
 ### Requirement: Ownership inventory
+
 Deployment SHALL record pre-existing resources and project-created resources under SPICEDB_STATE, including Docker resources, runtime paths and installed packages with installation provenance. Ownership records SHALL survive partial deployment failures.
 
 #### Scenario: Partial deployment
@@ -168,6 +196,7 @@ Deployment SHALL record pre-existing resources and project-created resources und
 - **THEN** the inventory identifies resources created before failure
 
 ### Requirement: Destruction confirmation
+
 destroy.sh SHALL validate paths and ownership and present the cleanup scope before requiring explicit confirmation. Missing confirmation SHALL prevent destructive changes.
 
 #### Scenario: Declined cleanup
@@ -176,6 +205,7 @@ destroy.sh SHALL validate paths and ownership and present the cleanup scope befo
 - **THEN** no destructive action occurs
 
 ### Requirement: Docker cleanup
+
 Destruction SHALL remove project-owned containers, networks, volumes and exclusively owned images without global pruning or removal of shared resources.
 
 #### Scenario: Shared image
@@ -183,8 +213,14 @@ Destruction SHALL remove project-owned containers, networks, volumes and exclusi
 - **WHEN** an image is used by another project
 - **THEN** cleanup retains the image and reports the reason
 
+#### Scenario: Owned resources
+
+- **WHEN** confirmed cleanup runs with exclusively owned Docker resources
+- **THEN** owned containers, networks, volumes and exclusively owned images are removed without global pruning
+
 ### Requirement: Runtime cleanup
-Destruction SHALL remove owned generated files and persistent data under validated SPICEDB_HOME paths, preserving source files, unrelated files and external user-provided configuration. Inventory SHALL be removed only after cleanup succeeds.
+
+Destruction SHALL remove owned generated files and persistent data subject to the Path containment requirement, preserving source files, unrelated files and external user-provided configuration. Inventory SHALL be removed only after cleanup succeeds.
 
 #### Scenario: Unsafe path
 
@@ -197,6 +233,7 @@ Destruction SHALL remove owned generated files and persistent data under validat
 - **THEN** owned runtime artifacts are absent and unrelated files remain
 
 ### Requirement: Dependency cleanup
+
 Destruction SHALL remove packages installed exclusively by the project only when ownership and dependency safety are established. Pre-existing or shared packages SHALL be retained and reported.
 
 #### Scenario: Package ownership
@@ -210,6 +247,7 @@ Destruction SHALL remove packages installed exclusively by the project only when
 - **THEN** the package is removed
 
 ### Requirement: Failure recovery
+
 Cleanup SHALL report failures and retained resources, return nonzero for incomplete mandatory cleanup and retain ownership evidence for retry.
 
 #### Scenario: Removal failure
@@ -218,7 +256,8 @@ Cleanup SHALL report failures and retained resources, return nonzero for incompl
 - **THEN** cleanup reports the failure and preserves retry information
 
 ### Requirement: Repeatable lifecycle
-Deployment and destruction SHALL support repeated execution; clean redeployment SHALL succeed after destruction. Restart SHALL preserve credentials; authorization data persistence is specified separately.
+
+Deployment and destruction SHALL support repeated execution; clean redeployment SHALL succeed after destruction. Credential and authorization data preservation SHALL follow `api-authentication` and `authorization-persistence`.
 
 #### Scenario: Repeat destruction
 

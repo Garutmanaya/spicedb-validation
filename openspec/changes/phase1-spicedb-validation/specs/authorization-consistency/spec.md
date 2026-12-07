@@ -15,6 +15,11 @@ Authorization validation SHALL select consistency explicitly. Freshness-sensitiv
 - **WHEN** a relationship is written and a check requests at least its returned revision
 - **THEN** the check reflects that write or a newer revision
 
+#### Scenario: Fully consistent check
+
+- **WHEN** a relationship write completes before a check explicitly requests `fully_consistent`
+- **THEN** the check reflects the completed write or a newer revision
+
 ### Requirement: Revocation consistency
 
 Revocation tests SHALL use a check started after successful deletion with fully_consistent or at_least_as_fresh using the deletion token; cached minimum-latency reads SHALL NOT establish immediate revocation.

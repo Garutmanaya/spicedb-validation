@@ -33,6 +33,11 @@ PostgreSQL SHALL require dedicated authenticated database access with privileges
 - **WHEN** database roles and authentication rules are inspected
 - **THEN** required privileges are documented and unrelated access is denied
 
+#### Scenario: Unauthorized database operation
+
+- **WHEN** the configured runtime role attempts a database operation outside its required privileges
+- **THEN** PostgreSQL rejects the operation
+
 ### Requirement: Authorization data preservation
 
 Authorization schemas and relationships SHALL survive service and database restarts and repeated deployment without reinitialization or silent overwrite.

@@ -57,6 +57,11 @@ Cross-organization grants SHALL identify the permitted source and destination sc
 - **WHEN** another travel agent or the reverse direction is checked without a grant
 - **THEN** permission is denied
 
+#### Scenario: Transitive grant
+
+- **WHEN** a source agent has a grant to an intermediate agent and the intermediate agent has a grant to another destination, but the source has no grant to that destination and no same-organization entitlement
+- **THEN** the source agent is denied invocation of that destination
+
 ### Requirement: Dynamic relationships
 
 Membership and external grants SHALL be updateable without service restart; freshness-sensitive checks SHALL follow the requirements in `authorization-consistency`.
@@ -68,7 +73,7 @@ Membership and external grants SHALL be updateable without service restart; fres
 
 ### Requirement: Organization isolation
 
-Authorization fixtures SHALL demonstrate logical isolation between Travel Mobility and Inventory Replenishment without claiming physical or administrative isolation.
+The synthetic fixtures SHALL demonstrate the Default cross-organization denial requirement between Travel Mobility and Inventory Replenishment; this is logical isolation, not physical or administrative isolation.
 
 #### Scenario: Isolation
 

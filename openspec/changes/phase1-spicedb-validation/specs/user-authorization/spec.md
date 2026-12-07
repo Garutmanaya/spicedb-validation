@@ -71,6 +71,11 @@ The validation client SHALL require both the acting agent invocation permission 
 - **WHEN** either check fails or returns a conditional result
 - **THEN** the operation is denied and the failure is recorded
 
+#### Scenario: Common snapshot
+
+- **WHEN** the agent and user checks are evaluated for a combined purchase
+- **THEN** both checks use the same valid snapshot revision and execution is denied if that common revision cannot be established
+
 ### Requirement: User revocation
 
 User entitlements SHALL be revocable without restart using the consistency requirements in `authorization-consistency`.

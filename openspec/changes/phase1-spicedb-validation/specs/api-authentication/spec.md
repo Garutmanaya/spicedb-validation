@@ -92,9 +92,9 @@ Credential values SHALL NOT appear in logs, reports, tracing, version control or
 
 ### Requirement: Authentication capability verification
 
-Native credential-file loading, client mTLS and credential rotation support SHALL be verified for the pinned versions. Unsupported mandatory capabilities SHALL block acceptance.
+Validation SHALL report the actual support for native credential-file loading, client mTLS and credential rotation for the pinned versions. Unsupported mandatory mechanisms SHALL block acceptance unless an alternative is explicitly approved.
 
 #### Scenario: Capability review
 
 - **WHEN** version-specific documentation and validation evidence are reviewed
-- **THEN** supported mechanisms and unresolved constraints are recorded without claiming unsupported features
+- **THEN** each mechanism is recorded as supported, unsupported or unresolved, with evidence; unsupported mandatory mechanisms without an approved alternative block acceptance

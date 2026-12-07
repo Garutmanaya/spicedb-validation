@@ -8,7 +8,7 @@ Provide repeatable verification of the standalone environment, authorization beh
 
 ### Requirement: Verification entry point
 
-verify.sh SHALL execute the applicable acceptance scenarios through the approved validation scripts and report failures with a nonzero exit status.
+`verify.sh` SHALL execute applicable acceptance scenarios through the approved validation scripts and propagate failures as specified in Failure propagation.
 
 #### Scenario: Complete run
 
@@ -22,7 +22,7 @@ verify.sh SHALL execute the applicable acceptance scenarios through the approved
 
 ### Requirement: Requirement coverage
 
-Every mandatory requirement SHALL map to an automated test or documented inspection. Skipped or blocked mandatory checks SHALL prevent final acceptance.
+Verification reports SHALL expose coverage and unresolved checks according to `docs/standards/testing-standards.md`.
 
 #### Scenario: Coverage audit
 
@@ -54,7 +54,7 @@ Verification SHALL use synthetic fixtures and cover agent, user, contextual auth
 
 ### Requirement: Evidence
 
-Reports SHALL reside under SPICEDB_REPORTS and record requirement names, scenario names, expected and actual outcomes, status, timestamps and component versions without secrets.
+Verification SHALL produce reports under `SPICEDB_REPORTS` using the evidence contract in `docs/standards/testing-standards.md`.
 
 #### Scenario: Report inspection
 
@@ -77,7 +77,7 @@ Verification SHALL measure permission-check latency and throughput using an envi
 
 ### Requirement: Test isolation
 
-Destructive lifecycle and disruptive security tests SHALL use an explicitly isolated project instance with distinct runtime paths, Compose identity and ports. Verification SHALL preserve the active deployment.
+Verification SHALL reject overlapping test instances and preserve the active deployment according to the isolation conventions in `docs/standards/testing-standards.md`.
 
 #### Scenario: Isolation failure
 
@@ -91,7 +91,7 @@ Destructive lifecycle and disruptive security tests SHALL use an explicitly isol
 
 ### Requirement: Final acceptance
 
-Acceptance SHALL require successful mandatory scenarios, quality gates, complete traceability and no unapproved deviations.
+Verification SHALL report acceptance status according to the acceptance criteria in `docs/standards/testing-standards.md`.
 
 #### Scenario: Blocked acceptance
 
@@ -114,7 +114,7 @@ Verification SHALL propagate required operation failures and record expected neg
 
 ### Requirement: Quality gates
 
-Verification evidence SHALL record the outcome of the shell quality gates defined in `docs/standards/shell-coding-standards.md`, including any approved exceptions.
+Verification evidence SHALL include quality-gate results and approved exceptions according to `docs/standards/testing-standards.md`.
 
 #### Scenario: Quality validation
 
